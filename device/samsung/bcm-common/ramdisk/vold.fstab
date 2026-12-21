@@ -1,0 +1,21 @@
+## Vold 2.0 Generic fstab (CM 10.1)
+## External SD card on GT-S7270
+
+#######################
+## Regular device mount
+##
+## Format: dev_mount <label> <mount_point> <part> <sysfs_path1...>
+## label        - Label for the volume
+## mount_point  - Where the volume will be mounted
+## part         - Partition # (1 based), or 'auto' for first usable partition.
+## <sysfs_path> - List of sysfs paths to source devices
+######################
+
+# external sd card
+dev_mount sdcard /storage/sdcard1 auto /devices/platform/sdhci.0/mmc_host/mmc2
+
+# usb host device
+dev_mount sda /storage/UsbDriveA auto /devices/platform/dwc_otg/usb1
+dev_mount sdb /storage/UsbDriveB auto /devices/platform/dwc_otg/usb1
+dev_mount sdc /storage/UsbDriveC auto /devices/platform/dwc_otg/usb1
+dev_mount sdd /storage/UsbDriveD auto /devices/platform/dwc_otg/usb1

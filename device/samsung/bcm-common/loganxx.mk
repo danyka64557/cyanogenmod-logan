@@ -86,10 +86,21 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.com.google.networklocation=1 \
     ro.kernel.android.checkjni=0 \
     dalvik.vm.checkjni=false \
-    net.streaming.rtsp.uaprof=http://wap.samsungmobile.com/uaprof/ \
-    ro.zygote.disable_gl_preload=true
+    net.streaming.rtsp.uaprof=http://wap.samsungmobile.com/uaprof/
 
-# Dalvik heap config (1GB RAM, hdpi)
-include frameworks/native/build/phone-hdpi-dalvik-heap.mk
+# Dalvik heap tuning for 1GB RAM / hdpi (smoother apps, fewer GC pauses)
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.heapstartsize=8m \
+    dalvik.vm.heapgrowthlimit=96m \
+    dalvik.vm.heapsize=256m \
+    dalvik.vm.heaptargetutilization=0.75 \
+    dalvik.vm.heapminfree=2m \
+    dalvik.vm.heapmaxfree=8m \
+    dalvik.vm.dexopt-flags=m=y \
+    ro.HOME_APP_ADJ=1
+
+# NOTE: package selection is done in vendor/cm/config (common.mk, common_full.mk)
+# and build/target/product (core.mk, generic_no_telephony.mk) because
+# PRODUCT_PACKAGES entries from inherited product makefiles are resolved later.
 
 PRODUCT_BUILD_PROP_OVERRIDES += BUILD_UTC_DATE=0

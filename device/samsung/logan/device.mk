@@ -18,7 +18,8 @@ PRODUCT_COPY_FILES += \
     device/samsung/bcm-common/ramdisk/init.bt.rc:root/init.bt.rc \
     device/samsung/bcm-common/ramdisk/init.log.rc:root/init.log.rc \
     device/samsung/bcm-common/ramdisk/lpm.rc:root/lpm.rc \
-    device/samsung/bcm-common/ramdisk/vold.fstab:system/etc/vold.fstab
+    device/samsung/bcm-common/ramdisk/vold.fstab:system/etc/vold.fstab \
+    device/samsung/bcm-common/bluetooth/bt_vendor.conf:system/etc/bluetooth/bt_vendor.conf
 
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.radio.multisim.config=none \

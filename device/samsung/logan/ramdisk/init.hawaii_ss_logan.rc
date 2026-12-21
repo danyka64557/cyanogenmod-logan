@@ -176,6 +176,9 @@ on boot
 # SISO-ANDR_PERF :: START Changing scheduler to noop during boot
     write /sys/block/mmcblk0/queue/scheduler noop
 # SISO-ANDR_PERF :: END
+    write /sys/block/mmcblk0/queue/read_ahead_kb 1024
+    write /sys/block/mmcblk0/queue/nr_requests 256
+    chown radio radio /proc/LinuStoreIII/ril_prop
 
     # setprop ro.radio.noril yes
 
@@ -638,11 +641,11 @@ on property:dev.bootcomplete=1
 	chmod 660 /sys/devices/system/cpu/cpufreq/interactive/min_sample_time
 	chmod 660 /sys/devices/system/cpu/cpufreq/interactive/timer_rate
 	chmod 220 /sys/devices/system/cpu/cpufreq/interactive/boostpulse
-	write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 666666
-	write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 70
-	write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 6000
-	write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 15000
-	write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 2000
+	write /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq 999999
+	write /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load 80
+	write /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay 20000
+	write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 50000
+	write /sys/devices/system/cpu/cpufreq/interactive/timer_rate 20000
 
 
 # adb

@@ -31,6 +31,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bin/usbdev_mode:system/bin/usbdev_mode \
     $(LOCAL_PATH)/bin/wlandutservice:system/bin/wlandutservice \
     $(LOCAL_PATH)/etc/DiamondVoice_Filter_NB.txt:system/etc/DiamondVoice_Filter_NB.txt \
+    $(LOCAL_PATH)/etc/apns-conf.xml:system/etc/apns-conf.xml \
+    $(LOCAL_PATH)/etc/spn-conf.xml:system/etc/spn-conf.xml \
     $(LOCAL_PATH)/etc/DiamondVoice_Filter_WB.txt:system/etc/DiamondVoice_Filter_WB.txt \
     $(LOCAL_PATH)/etc/DiamondVoice_NB.txt:system/etc/DiamondVoice_NB.txt \
     $(LOCAL_PATH)/etc/DiamondVoice_SF_Filter_NB.txt:system/etc/DiamondVoice_SF_Filter_NB.txt \
@@ -95,6 +97,11 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/lib/hw/audio_policy.hawaii.so:system/lib/hw/audio_policy.hawaii.so \
     $(LOCAL_PATH)/lib/hw/bplus.default.so:system/lib/hw/bplus.default.so \
     $(LOCAL_PATH)/lib/hw/camera.hawaii.so:system/lib/hw/camera.hawaii.so \
+    $(LOCAL_PATH)/lib/libseccameracore.so:system/lib/libseccameracore.so \
+    $(LOCAL_PATH)/lib/libseccameraeffect.so:system/lib/libseccameraeffect.so \
+    $(LOCAL_PATH)/lib/libseccamera_jni.so:system/lib/libseccamera_jni.so \
+    $(LOCAL_PATH)/lib/libsecmediarecorder_jni.so:system/lib/libsecmediarecorder_jni.so \
+    $(LOCAL_PATH)/lib/libSR_AudioIn.so:system/lib/libSR_AudioIn.so \
     $(LOCAL_PATH)/lib/hw/gps.hawaii.so:system/lib/hw/gps.hawaii.so \
     $(LOCAL_PATH)/lib/hw/gralloc.hawaii.so:system/lib/hw/gralloc.hawaii.so \
     $(LOCAL_PATH)/lib/hw/hwcomposer.hawaii.so:system/lib/hw/hwcomposer.hawaii.so \

@@ -1,13 +1,21 @@
-# CyanogenMod 10.1 (Android 4.2.2) для Samsung Galaxy Ace 3 GT-S7270 (logan)
+# CyanogenMod для Samsung: logan (Ace 3) и hllte (Note 3 Neo)
 
-Неофициальный порт CyanogenMod 10.1 для **Samsung Galaxy Ace 3 GT-S7270**
-(logan, SoC Broadcom BCM21664, стоковое ядро Samsung 3.4.5). Бутлого и обои — оригинальные CyanogenMod 10.1.
+Репозиторий содержит device/vendor-часть двух неофициальных портов:
+
+- **Samsung Galaxy Ace 3 GT-S7270 (logan)** — CyanogenMod 10.1 (Android 4.2.2), стоковое ядро 3.4.5,
+  бутлого и обои — оригинальные CM 10.1.
+- **Samsung Galaxy Note 3 Neo SM-N7505 (hllte)** — CyanogenMod 10.2 (Android 4.3.1), Exynos 5260,
+  стоковое ядро 4.3 (`zImage` закоммичен в `device/samsung/hllte/kernel`).
+
+---
+
+# CyanogenMod 10.1 — Samsung Galaxy Ace 3 GT-S7270 (logan)
 
 - Сборка: `cm_logan-eng`
 - Устройство: **только GT-S7270 (logan)**. Не подходит для GT-S7272/7275/других ревизий.
 - Актуальная версия: **v9** — https://github.com/danyka64557/cyanogenmod-logan/releases/tag/v9-original-cm
 
-## Скачать (v9)
+## Скачать (logan v9)
 
 Готовый образ лежит в разделе [Releases](../../releases/latest):
 `cm-10.1-20261222-UNOFFICIAL-logan.zip` (179 487 113 Б)
@@ -86,6 +94,97 @@ git -C vendor/cm apply ../../patches/vendor-cm-config.patch
 
 При изменении `PRODUCT_PROPERTY_OVERRIDES` удаляй `out/target/product/logan/system/build.prop`
 перед сборкой — иначе `build.prop` не перегенерируется.
+
+---
+
+# CyanogenMod 10.2 (Android 4.3.1) — Samsung Galaxy Note 3 Neo SM-N7505 (hllte)
+
+Неофициальный порт CyanogenMod 10.2 для **Samsung Galaxy Note 3 Neo SM-N7505**
+(hllte, Exynos 5260, стоковое ядро Samsung 4.3, стоковая прошивка N7505XXUANB1).
+Сборка: `cm_hllte-eng`.
+
+- Устройство: **только SM-N7505 (hllte)**.
+- Версия: **hllte-v1** — https://github.com/danyka64557/cyanogenmod-logan/releases/tag/hllte-v1
+- Файл: `cm-10.2-20261222-UNOFFICIAL-hllte.zip` (216 490 155 Б)
+
+```
+md5    8b8f5ea6042b3b8122ab59cbf712a9aa
+sha256 4afbd269994e2b2be72108fc11d06a1148b4f755e9fcd7ad574292dc28e91591
+```
+
+## Что в сборке hllte
+
+- **Ядро и ramdisk**: стоковый `zImage` (4.3, base `0x10000000`, pagesize 2048),
+  cmdline `androidboot.hardware=universal5260 androidboot.selinux=permissive`;
+  стоковые `init.universal5260.rc`, `init.universal5260.usb.rc`, `init.wifi.rc`,
+  `ueventd.universal5260.rc`, `fstab.universal5260`, `lpm.rc` и бинарник `cbd`
+  (cpboot-daemon) в ramdisk.
+- **HAL из стока 4.3**: камера (`camera.universal5260.so` + `libexynoscamera`,
+  `libhwjpeg`, `libexynosv4l2`), аудио (`audio.primary.universal5260.so`,
+  `audio_policy.universal5260.so`, ymc/ysound, Samsung-эффекты), сенсоры
+  (`sensors.universal5260.so` + invensense), GPS (`gpsd`, `gps.default.so`),
+  `gralloc/hwcomposer/lights/power.exynos5.so`, `keystore.universal5260.so`,
+  GPU `vendor/lib/egl/libGLES_mali.so` (GLES 3.0) + `egl.cfg` (`0 0 mali`).
+- **RIL**: CM-шные `rild`/`libril` из исходников + стоковый `libsec-ril.so`;
+  `ro.telephony.ril_class=SamsungExynos4RIL`, `rild.libpath=/system/lib/libsec-ril.so`,
+  `rild.libargs=-d /dev/ttyS0` (в `system.prop`).
+- **Bluetooth**: `bt_vendor.conf` (`UartPort = /dev/ttySAC3`, прошивка
+  `BT_FW_VER_BCM4339_003.001.009.0043.0213_H_Lite-LTE.hcd` в `/vendor/firmware/`),
+  `libbt_vndcfg.txt` (`BOARD_BLUEDROID_VENDOR_CONF`), `bdroid_buildcfg.h`.
+- **Wi-Fi**: `bcmdhd` (встроенный в ядро), `WIFI_DRIVER_FW_PATH_PARAM=/sys/module/dhd/parameters/firmware_path`,
+  прошивки `bcmdhd_{sta,apsta,ibss,mfg}.bin` + `nvram_net.txt`, `lib_driver_cmd_bcmdhd`
+  (`BOARD_WPA_SUPPLICANT_PRIVATE_LIB` / `BOARD_HOSTAPD_PRIVATE_LIB`).
+- **Медиа**: OMX Exynos (`libOMX.Exynos.*`, `libExynosOMX*`, `libsomx*`),
+  `libstagefrighthw`, `media_codecs.xml`/`media_profiles.xml` из стока.
+- **Разделы** (из стокового fstab): system `mmcblk0p18`, data `p21`, cache `p19`,
+  efs `p3`, boot `p9`, recovery `p10`; `recovery.fstab` (v2) тоже в дереве.
+
+## Не проверялось / ограничения
+
+- **На устройстве не тестировалось**: устройства SM-N7505 нет, TWRP/кастомного
+  recovery нет — прошивка и тесты не выполнялись. Всё (загрузка, экран, RIL/SIM,
+  Wi-Fi, Bluetooth, камера, звук, GPS) требует проверки после установки.
+- SIM/звонки/SMS/интернет, GPS-фикс, Wi-Fi Direct, NFC — не проверены.
+- SELinux: в cmdline стоит `androidboot.selinux=permissive` (CM-сеполиси не
+  настроены под стоковые бинарники).
+- Сборка `eng`: `adb root` и `ro.debuggable=1` включены.
+- Прошивка неофициальная (UNOFFICIAL), используй на свой риск.
+
+## Установка (hllte)
+
+Нужен **кастомный recovery (TWRP)** — штатный recovery zip не примет.
+Перед началом сделай **Nandroid-бэкап** (обязательно разделы **efs** и **modem** — там IMEI).
+
+1. Загрузи телефон в TWRP.
+2. Wipe → Advanced Wipe: `Dalvik/ART Cache`, `Cache`, `System`, `Data`.
+   **Не трогай `EFS` и `Modem`.**
+3. Install → выбери `cm-10.2-20261222-UNOFFICIAL-hllte.zip`.
+4. Reboot → System. Первая загрузка ~40–180 с.
+
+Образ обновляет только `/boot` и `/system`; `/efs`, `/modem` и recovery не затрагиваются.
+
+## Исходники (hllte)
+
+- `device/samsung/hllte/` — `BoardConfig.mk`, `cm.mk`, `full_hllte.mk`, `device_hllte.mk`,
+  `system.prop`, `rootdir/` (стоковые init rc/fstab/ueventd), `bluetooth/`,
+  `configs/egl.cfg`, `recovery.fstab`, `prebuilt/cbd`, `kernel` (стоковый `zImage`)
+- `vendor/samsung/hllte/` — `hllte-vendor.mk` (583 файла из стокового дампа
+  N7505XXUANB1), `BoardConfigVendor.mk`, `AndroidBoardVendor.mk`
+  (проприетарные блобы в репозиторий не выкладываются — их нужно извлечь из своей
+  стоковой прошивки, список путей в `hllte-vendor.mk`)
+- `patches/vendor-cm-config-cm102-term.patch` — комментарий недоступного Term.apk
+  в `vendor/cm/config/common.mk` (дерево CM 10.2)
+
+Сборка (Ubuntu 14.04 в Docker, обязательно `LANG=C.UTF-8`):
+
+```bash
+git -C vendor/cm apply ../../patches/vendor-cm-config-cm102-term.patch
+. build/envsetup.sh
+lunch cm_hllte-eng
+mka -j8 bacon
+```
+
+---
 
 ## Благодарности
 

@@ -1,0 +1,5 @@
+#
+# system.prop for hllte (SM-N7505, stock N7505XXUANB1 based)
+#
+# RIL (stock libsec-ril.so + CM libril/rild)
+rild.libargs=-d /dev/ttyS0

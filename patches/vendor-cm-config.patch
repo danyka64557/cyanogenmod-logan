@@ -1,31 +1,8 @@
 diff --git a/config/common.mk b/config/common.mk
-index b4fc5dc..a0f2db0 100644
+index b4fc5dc..9aa0d42 100644
 --- a/config/common.mk
 +++ b/config/common.mk
-@@ -134,7 +134,6 @@ include vendor/cm/config/themes_common.mk
- # Required CM packages
- PRODUCT_PACKAGES += \
-     Camera \
--    Development \
-     LatinIME
- 
- # Optional CM packages
-@@ -147,10 +146,7 @@ PRODUCT_PACKAGES += \
- # Custom CM packages
- PRODUCT_PACKAGES += \
-     Trebuchet \
--    DSPManager \
--    libcyanogen-dsp \
-     audio_effects.conf \
--    CMWallpapers \
-     Apollo \
-     CMFileManager \
-     LockClock \
-@@ -202,14 +198,13 @@ PRODUCT_PACKAGES += \
- ifneq ($(TARGET_BUILD_VARIANT),user)
- 
- PRODUCT_PACKAGES += \
--    CMUpdater \
+@@ -206,10 +206,10 @@ PRODUCT_PACKAGES += \
      Superuser \
      su
  
@@ -40,31 +17,3 @@ index b4fc5dc..a0f2db0 100644
  
  PRODUCT_PROPERTY_OVERRIDES += \
      persist.sys.root_access=1
-diff --git a/config/common_full.mk b/config/common_full.mk
-index 428968a..10da5d1 100644
---- a/config/common_full.mk
-+++ b/config/common_full.mk
-@@ -12,23 +12,3 @@ $(call inherit-product, frameworks/base/data/videos/VideoPackage2.mk)
- 
- # Include CM audio files
- include vendor/cm/config/cm_audio.mk
--
--# Optional CM packages
--PRODUCT_PACKAGES += \
--    Galaxy4 \
--    HoloSpiralWallpaper \
--    LiveWallpapers \
--    LiveWallpapersPicker \
--    MagicSmokeWallpapers \
--    NoiseField \
--    PhaseBeam \
--    VisualizationWallpapers \
--    PhotoTable
--
--PRODUCT_PACKAGES += \
--    VideoEditor \
--    libvideoeditor_jni \
--    libvideoeditor_core \
--    libvideoeditor_osal \
--    libvideoeditor_videofilters \
--    libvideoeditorplayer

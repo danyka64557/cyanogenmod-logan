@@ -152,8 +152,23 @@ sha256 4afbd269994e2b2be72108fc11d06a1148b4f755e9fcd7ad574292dc28e91591
 
 ## Установка (hllte)
 
-Нужен **кастомный recovery (TWRP)** — штатный recovery zip не примет.
-Перед началом сделай **Nandroid-бэкап** (обязательно разделы **efs** и **modem** — там IMEI).
+TWRP/кастомного recovery нет — ставь через **Heimdall на Linux** (подробная инструкция:
+`docs/flash-heimdall.md`), пакет образов: `hllte-flash/` (`boot.img` + `system.raw.img`).
+
+Кратко:
+
+```bash
+sudo dnf install heimdall
+heimdall detect && heimdall print-pit > hllte.pit   # проверить разделы BOOT/SYSTEM
+heimdall flash --BOOT boot.img --SYSTEM system.raw.img
+```
+
+Прошиваются **только BOOT и SYSTEM**; `/efs`, `/modem`, `/data` не трогаются.
+Перед прошивкой сделай бэкап данных и (желательно) сброс к заводским настройкам в
+стоковой системе. Nandroid-бэкап без recovery невозможен — после прошивки
+откат только образами стока.
+
+Если появится TWRP, штатный путь:
 
 1. Загрузи телефон в TWRP.
 2. Wipe → Advanced Wipe: `Dalvik/ART Cache`, `Cache`, `System`, `Data`.
